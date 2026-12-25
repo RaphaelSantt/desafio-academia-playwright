@@ -1,14 +1,13 @@
 export class BancoQaPage {
   constructor(page) {
     this.page = page;
-    this.botaoBancoQa = page.locator('.module-card', {hasText:'Banco QA'}).getByRole('button', {name: 'Acessar'})
-    this.inserirValor = page.locator('label', {hasText: 'Valor do depósito'}).locator('input')
+    this.botaoAcessarBancoQa = page.locator('.module-card', {hasText:'Banco QA'}).getByRole('button', {name: 'Acessar'})
+    this.inserirValor = page.getByLabel('Valor do depósito')
     this.botaoAdicionarSaldo = page.locator('.form-container', {hasText: 'Adicionar saldo'}).getByRole('button', {name: 'Adicionar saldo'})
-    this.mensagemConfirmacao = page.locator('.success-message', {hasText: 'Saldo adicionado com sucesso.'})
-  }
+    this.mensagemConfirmacao = page.getByText('Saldo adicionado com sucesso.');  }
 
   async abrir(){
-    await this.botaoBancoQa.click();
+    await this.botaoAcessarBancoQa.click();
   }
 
   async preencherValor(){
